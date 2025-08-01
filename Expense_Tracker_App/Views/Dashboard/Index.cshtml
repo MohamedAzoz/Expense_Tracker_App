@@ -1,0 +1,73 @@
+﻿
+
+
+<div class="container">
+    <canvas id="myChart" class="w-100 fs-1 mb-2" height="250"></canvas>
+    <hr />
+    <div class="row my-2 text-center" id="ToutalAmount">
+       
+    </div>
+    <div class="my-2 row">
+        <button class="w-25 m-auto btn btn-danger" onclick="ToutalAmount()">show Toutal Amount</button>
+    </div>
+</div>
+
+
+
+
+
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+        @* ToutalAmount() *@
+            @* AmountExpense() *@
+                @* AmountIncome() *@
+
+<script>
+    var ctx = document.getElementById('myChart').getContext('2d');
+
+    var chart = new Chart(ctx, {
+        type: 'bar', // يمكنك التبديل إلى 'pie', 'line', 'doughnut' ...
+        data: {
+            labels: @Html.Raw(Json.Serialize(ViewBag.Categories)),
+            datasets: [{
+                label: 'المصروفات حسب التصنيف',
+                data: @Html.Raw(Json.Serialize(ViewBag.Amounts)),
+                backgroundColor: [
+                    '#f44336', '#2196f3', '#4caf50', '#ff9800', '#9c27b0'
+                ],
+                borderColor: '#333',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top'
+                },
+                title: {
+                    display: true,
+                    text: 'مخطط المصروفات حسب التصنيف'
+                }
+            }
+        }
+    });
+</script>
+
+<script>
+    // ToutalAmount()
+       function ToutalAmount() {
+        var ToutalAmount = document.getElementById("ToutalAmount");
+       
+        $.ajax({
+            url: "/Dashboard/ToutalAmount"
+            , success: function (result) {
+                console.log(result)
+                // for (let emp of result) {
+                    ToutalAmount.innerHTML = "<p class='col-2 m-auto text-light bg-secondary rounded-circle py-3'>" + result + " EG</p>";
+                // }
+
+            }
+        });
+    }
+</script>
